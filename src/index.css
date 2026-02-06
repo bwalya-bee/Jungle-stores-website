@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 50% 7%;
+    --foreground: 45 30% 95%;
+
+    --card: 220 45% 10%;
+    --card-foreground: 45 30% 95%;
+
+    --popover: 220 45% 10%;
+    --popover-foreground: 45 30% 95%;
+
+    --primary: 43 45% 55%;
+    --primary-foreground: 220 50% 7%;
+
+    --secondary: 220 40% 15%;
+    --secondary-foreground: 45 30% 95%;
+
+    --muted: 220 30% 18%;
+    --muted-foreground: 220 15% 55%;
+
+    --accent: 43 45% 55%;
+    --accent-foreground: 220 50% 7%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 30% 20%;
+    --input: 220 30% 20%;
+    --ring: 43 45% 55%;
+
+    --radius: 0.5rem;
+
+    /* Custom tokens */
+    --gold: 43 45% 55%;
+    --gold-light: 43 50% 70%;
+    --gold-dark: 43 40% 40%;
+    --navy: 220 50% 7%;
+    --navy-light: 220 45% 12%;
+    --navy-lighter: 220 40% 18%;
+
+    --gradient-gold: linear-gradient(135deg, hsl(43 50% 65%), hsl(43 45% 55%), hsl(43 40% 45%));
+    --gradient-navy: linear-gradient(180deg, hsl(220 50% 7%), hsl(220 45% 12%));
+    --shadow-gold: 0 4px 30px -5px hsl(43 45% 55% / 0.3);
+    --shadow-elegant: 0 25px 50px -12px hsl(220 50% 3% / 0.8);
+
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  .dark {
+    --background: 220 50% 7%;
+    --foreground: 45 30% 95%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer components {
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-gradient-gold {
+    border-image: var(--gradient-gold) 1;
+  }
+
+  .bg-gradient-gold {
+    background: var(--gradient-gold);
+  }
+
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+}
+
+@layer utilities {
+  .animate-shimmer {
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%, 100% {
+      background-position: -200% 0;
+    }
+    50% {
+      background-position: 200% 0;
+    }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .animate-pulse-subtle {
+    animation: pulse-subtle 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse-subtle {
+    0%, 100% {
+      opacity: 0.5;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  .animate-sparkle {
+    animation: sparkle 2s ease-in-out infinite;
+  }
+
+  @keyframes sparkle {
+    0%, 100% {
+      opacity: 0.3;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+  }
+}
